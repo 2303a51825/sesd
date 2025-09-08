@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Singleton Demo - Food Delivery App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    pre {
+      background-color: #eee;
+      padding: 15px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍔 Food Delivery App - Singleton Demo</h1>
+
+  <button onclick="showConfig()">Show Config</button>
+  <button onclick="changeTax()">Change Tax Rate</button>
+  <button onclick="createNewInstance()">Create New Instance</button>
+
+  <pre id="output">Click a button to interact with AppConfig...</pre>
+
+  <script>
+    // Singleton Class
+    class AppConfig {
+      constructor() {
+        if (AppConfig._instance) {
+          return AppConfig._instance;
+        }
+
+        // Initial config
+        this.currency = 'USD';
+        this.taxRate = 0.08;
+        this.discountPolicy = {
+          newUser: 0.1,
+          festive: 0.15
+        };
+
+        AppConfig._instance = this;
+      }
+
+      getConfig() {
+        return {
+          currency: this.currency,
+          taxRate: this.taxRate,
+          discountPolicy: this.discountPolicy
+        };
+      }
+
+      setTaxRate(newRate) {
+        this.taxRate = newRate;
+      }
+    }
+
+    // First instance created
+    const instance1 = new AppConfig();
+
+    function showConfig() {
+      const config = new AppConfig(); // Still the same instance
+      const output = document.getElementById('output');
+      output.textContent = 'Current Configuration:\n\n' +
+        JSON.stringify(config.getConfig(), null, 2);
+    }
+
+    function changeTax() {
+      const config = new AppConfig();
+      const newTax = (Math.random() * 0.2).toFixed(2); // Random tax between 0 and 0.2
+      config.setTaxRate(parseFloat(newTax));
+
+      const output = document.getElementById('output');
+      output.textContent = `✅ Tax rate updated to ${newTax}`;
+    }
+
+    function createNewInstance() {
+      const newInstance = new AppConfig();
+      const same = newInstance === instance1;
+
+      const output = document.getElementById('output');
+      output.textContent = `🧪 New instance created.\nIs it the same as the first instance? ${same}`;
+    }
+  </script>
+
+</body>
+</html>
